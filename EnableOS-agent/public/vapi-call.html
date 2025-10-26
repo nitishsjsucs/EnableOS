@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voice Assistant</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: #111827;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      max-width: 100%;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid #e5e7eb;
+      background: #fff;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .status-dot.connecting {
+      background: #f59e0b;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .transcript-container {
+      flex: 1;
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px 0;
+      overflow-y: auto;
+      min-height: 300px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .transcript-message {
+      margin-bottom: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 85%;
+    }
+
+    .transcript-message.user {
+      background: #10b981;
+      color: #fff;
+      margin-left: auto;
+      margin-right: 0;
+    }
+
+    .transcript-message.assistant {
+      background: #f3f4f6;
+      color: #111827;
+      margin-right: auto;
+      margin-left: 0;
+    }
+
+    .transcript-message strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      opacity: 0.7;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      padding: 16px 20px;
+      background: #fff;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+      color: #374151;
+    }
+
+    .btn:hover {
+      background: #f9fafb;
+      border-color: #9ca3af;
+    }
+
+    .btn-mute {
+      flex: 1;
+    }
+
+    .btn-mute.muted {
+      background: #fef2f2;
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+
+    .btn-end {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+    }
+
+    .btn-end:hover {
+      background: #b91c1c;
+      border-color: #b91c1c;
+    }
+
+    .error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 12px;
+      border-radius: 6px;
+      margin: 16px 20px;
+      font-size: 13px;
+      color: #dc2626;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 14px;
+      padding: 40px 20px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f9fafb;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="status">
+      <span class="status-dot connecting" id="statusDot"></span>
+      <span id="statusText">Connecting...</span>
+    </div>
+  </div>
+
+  <div class="transcript-container" id="transcriptContainer">
+    <div class="empty-state" id="emptyState">Starting voice conversation...</div>
+  </div>
+
+  <div class="error" id="error" style="display: none;"></div>
+
+  <div class="controls">
+    <button class="btn btn-mute" id="muteBtn">
+      <span id="muteBtnText">Mute</span>
+    </button>
+    <button class="btn btn-end" id="endBtn">End Call</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@vapi-ai/web@2.4.1/dist/index.js"></script>
+  <script src="vapi-call.js"></script>
+</body>
+</html>
