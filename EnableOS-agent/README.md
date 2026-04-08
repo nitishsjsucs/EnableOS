@@ -1,6 +1,6 @@
-# BrowserOS Agent
+# EnableOS Agent
 
-> **⚠️ Note:** This is only the submodule for the browserOS agent, the main project is at -- https://github.com/browseros-ai/BrowserOS
+> **⚠️ Note:** This is the agent submodule for EnableOS.
 
 ## Contributing
 

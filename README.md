@@ -1,4 +1,4 @@
-# EnableOS (BrowserOS)
+# EnableOS
 
 **AI-Powered Browser Agent for Autonomous Web Automation**
 
@@ -67,7 +67,7 @@ EnableOS/
 │   ├── src/
 │   │   ├── lib/
 │   │   │   ├── agent/              # BrowserAgent + ChatAgent
-│   │   │   ├── browser/            # BrowserPage, BrowserOSAdapter
+│   │   │   ├── browser/            # BrowserPage, PageAdapter
 │   │   │   ├── llm/                # LangChain provider configuration
 │   │   │   ├── tools/              # 15+ browser automation tools
 │   │   │   ├── runtime/            # ExecutionContext, MessageManager
