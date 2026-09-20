@@ -257,21 +257,6 @@ npm test
 
 ---
 
-## My Contributions
-
-Verified against the upstream diff — every item below is something this fork actually changed. See [Changes from upstream](#changes-from-upstream) for the full statement.
-
-- **Voice-controlled browsing** — Integrated the Vapi Web SDK end to end: a standalone call popup (`public/vapi-call.{html,js}`), the `useVapiVoiceAgent` hook that runs the session and feeds user and assistant transcripts into the existing chat store as messages, the mic/mute/hang-up controls in `ChatInput`, and the CSP, `web_accessible_resources` and webpack wiring needed to ship it inside a Manifest V3 extension.
-- **Accessibility design system** — A 510-line design-token stylesheet plus a rebuilt Tailwind theme, applied across the sidepanel for contrast and consistently visible focus rings on interactive controls.
-- **Reduced-complexity sidepanel** — Moved the LLM-provider picker out of the header into a settings modal and cut the header down by ~170 lines, keeping the primary surface to the controls a voice or switch user needs.
-- **Accessibility-oriented onboarding** — Replaced upstream's automation demos with voice-control and eye-tracking framing, and built the reusable feature-card and navigation components behind it.
-- **New-tab provider expansion** — Added DuckDuckGo AI and Perplexity, and moved ChatGPT and Google from brittle type-and-submit automation to direct `?q=%s` URL patterns, which also let the ready-timeout drop from 8s to 3s.
-- **Bundled an adapted Reader View** — Vendored and trimmed the Reader View extension for distraction-free reading with text-to-speech; changes itemised in [`reader-view/NOTICE`](reader-view/NOTICE).
-
-Previous versions of this README also claimed the ChatAgent architecture, MCP tool integration, multi-tab context extraction, the feedback service and the glow-animation system. **Those are BrowserOS's work, not this fork's** — all of those files are byte-identical to upstream, apart from a one-line colour change to the glow animation. The claims have been removed.
-
----
-
 ## License
 
 **GNU Affero General Public License v3.0 (AGPL-3.0)** — see [`LICENSE`](LICENSE).
