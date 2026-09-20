@@ -1,0 +1,58 @@
+VENDORED THIRD-PARTY SOFTWARE — Reader View
+===========================================
+
+Everything in this directory is a copy of the Reader View browser extension
+by rNeomy (webextension.org). It is NOT original work of EnableOS. It has
+been modified locally; the modifications are listed below.
+
+    Upstream project : Reader View
+    Upstream source  : https://github.com/rNeomy/reader-view
+    Homepage         : https://webextension.org/listing/chrome-reader-view.html
+    License          : Mozilla Public License 2.0 — full text in ./LICENSE
+    Vendored from    : upstream `master`, best match at commit 2a9763f
+                       ("design mode updates", 2025-09-15); 218 of 226
+                       tracked files are byte-identical to that commit.
+
+MPL-2.0 is a file-level copyleft license. If you modify a file that is
+covered by it, that file must stay under MPL-2.0 and its source must be made
+available; you may combine it with differently licensed files in a larger
+work. Do not strip the license headers from these files.
+
+This directory also redistributes third-party libraries that the upstream
+extension bundles, each under its own license, including Mozilla's
+Readability (Apache-2.0), Prism.js (MIT), html2canvas and related packages
+by niklasvh (MIT). Their notices live alongside the code.
+
+
+Local modifications
+-------------------
+
+Relative to upstream commit 2a9763f, the following files differ. No other
+file in this directory differs from upstream.
+
+  v3/manifest.json
+      Extension name changed from "Reader View" to "Accessibility View".
+
+  v3/data/reader/index.js
+      Removed toolbar features from the reader UI: the print button and its
+      keyboard shortcut, the "email article" button and its mail-composition
+      logic, and related handlers (-202 lines, nothing added).
+
+  v3/data/reader/index.css
+      Reworked the reader chrome: the toolbar moved from a vertical side
+      rail to a horizontal top bar (`flex-direction` row -> column on body),
+      new toolbar background / hover / active custom properties, explicit
+      dark-mode toolbar theming for the dark, groove-dark, solarized-dark
+      and nord-dark modes, lighter borders, adjusted icon line-height, and
+      a lighter nord-light background (+247 / -151 lines).
+
+  v3/data/reader/libs/text-to-speech/player.js
+      Restyled the text-to-speech player shadow-DOM: narrower fixed width,
+      larger offsets, opaque background, rounded corners and a drop shadow
+      in place of the flat 1px outline.
+
+  v3/data/icons/{16,32,48,64}.png
+      Replaced with EnableOS icons.
+
+  v1/package.json
+      Not carried over from upstream.
